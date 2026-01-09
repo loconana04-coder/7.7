@@ -1,0 +1,63 @@
+/* Nadia Jackson */
+/* Task 1: Track Sightings */
+function logAnimalSightings (...animals)
+{
+	console.log(`Animal Sightings: ${animals}`);
+}
+logAnimalSightings("Elephant", "Rhino", "Tiger");
+
+/* Task 2: Merge Areas */
+const forestHabitats = ["Forest A", "Forest B"];
+const savannahHabitats = ["Savannah C", "Savannah D"];
+const combinedHabitats = [...forestHabitats, ...savannahHabitats];
+console.log(`Combined Habitats: ${combinedHabitats}`);
+
+/* Task 3: Update Status */
+const rhinoStatus = {
+	population: 500,
+	status: "Endangered"
+};
+const updatedRhinoStatus = {
+	...rhinoStatus,
+	population: 520,
+	status: "Vulnerable"
+};
+console.log(`Updated Rhino Status: ${updatedRhinoStatus}`);
+
+/* Task 4: Genetic Diversity */
+const lionProfile = {
+	name: "Leo",
+	age: 5,
+	species: "Lion"
+};
+const lionGeneticProfile = {
+	...lionProfile,
+	genetics: "Diverse"
+};
+console.log(`Original Lion Profile: ${lionProfile}`);
+console.log(`Lion Genetic Profile:" ${lionGeneticProfile}`);
+/*
+ * Observations:
+ * Changing the stuff in the new object doesn't mess with the original one
+ * because the spread operator makes a shallow copy. The two aren't linked
+ * anymore. 
+ */
+
+/* Task 5: Ecosystem Health */
+const ecosystemHealth = {
+	waterQuality: "Good",
+	foodSupply: {
+		herbivores: "Abundant",
+		carnivores: "Sufficient"
+	}
+};
+const updatedEcosystemHealth = {...ecosystemHealth, foodSupply: {...ecosystemHealth.foodSupply, herbivores: "Plentiful"}};
+console.log("Original Ecosystem Health:", ecosystemHealth);
+console.log("Updated Ecosystem Health:", updatedEcosystemHealth);
+/*
+ * Observations:
+ * Updating nested stuff affects both objects because the spread operator is shallow.
+ * It doesn't make new copies of the objects, it just really points out the old ones. 
+ * They're still linked in memory so you are basically editing both at the same time.
+ */
+
